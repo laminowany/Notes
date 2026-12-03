@@ -48,15 +48,16 @@
 - special kind of references that **preserve the value category** of a function argument, making it possible to *forward* further along with **value category** using `std::forward`
 ### There are two ways to create forwarding reference:
 - function parameter of a function template declared as **rvalue reference** to cv-unqualified type template parameter of that same function template:
-
-        template<class T> int f(T&& x) {      // x is a forwarding reference
-            return g(std::forward<T>(x)); // and so can be forwarded
-        }
+```cpp
+template<class T> int f(T&& x) {      // x is a forwarding reference
+    return g(std::forward<T>(x));     // and so can be forwarded
+}
+```
 
 - `auto&&` except when deduced from a brace-enclosed initializer list:
-  
-        auto&& obj = fun1(); //obj is a forwarding reference
-        fun2(std::forward<decltype(obj)>(obj)); //so it can be forwarded
-    
-    - `auto&& z = {1, 2};` is not a forwarding reference
-    - this is handy to use in *range for* loops: `for (auto&& x: f()) {...}` to ensure that we are **moving** whenever we can
+```cpp
+auto&& obj = fun1(); //obj is a forwarding reference
+fun2(std::forward<decltype(obj)>(obj)); //so it can be forwarded
+```
+- `auto&& z = {1, 2};` is not a forwarding reference, special case of `std::initializer_list<...>`
+- this is handy to use in *range for* loops: `for (auto&& x: f()) {...}` to ensure that we are **moving** whenever we can

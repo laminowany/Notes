@@ -57,12 +57,12 @@ Mutual exclusions ensures that only one **thread** can access section of code at
 
 To provide mutual exclusion for somethings that happens only once (like **initialization**) 
 - there is `std::call_once()` with `std::once_flag` :
-```
+```cpp
 std::once_flag flag;
 std::call_once(flag, function...);
 ```
 - or **scoped static initialization** which is **thread-safe** since **C++11**
-```
+```cpp
 {
   static MyClass instance;
 }
@@ -82,7 +82,7 @@ Any **thread** that wait on **condition variable** should:
    - **waiting** releases lock until getting **notified**
    - always use overloads with take **predicate**, otherwise you need to explicitly check for **condition** before waiting and handle **spurious wakeup** manually
 
-```
+```cpp
 std::condition_variable cv; 
 bool ready{false};
 std::mutex mutex;
