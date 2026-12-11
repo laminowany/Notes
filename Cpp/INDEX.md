@@ -8,8 +8,11 @@
   - [References](./References.md)
 - Functions
   - [General](./Functions/General.md)
-  - [OOP](./Functions/OOP.md)
-- [Classes](./Classes.md)
+  - [Lambdas](./Functions/Lambdas.md)
+- Classes
+  - [General](./Classes/General.md)
+  - [OOP](./Classes/OOP.md)
+- [Templates](./Templates.md)
 - Expressions
   - [Value Categories](./ValueCategories.md)
   - [Order of Evaluation](./EvaluationOrder.md)
