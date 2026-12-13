@@ -5,6 +5,7 @@
 
 - [Objects](./Objects.md)
 - Basic Types
+- [Type deduction](./TypeDeduction.md)
   - [References](./References.md)
 - Functions
   - [General](./Functions/General.md)
